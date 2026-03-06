@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Vyapar Content — AI Content Co-Pilot for Indian Brands</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet"/>
+<style>
+:root{--saffron:#FF6B00;--saffron2:#FF8C35;--gold:#FFB800;--deep:#080500;--card:#110D00;--card2:#1A1400;--card3:#221B00;--cream:#FFF3E0;--cream2:#D4B896;--muted:#7A6545;--green:#00D68F;--border:rgba(255,107,0,0.12);--border2:rgba(255,255,255,0.07);}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--deep);color:var(--cream);font-family:'DM Sans',sans-serif;overflow-x:hidden;}
+.page{display:none;min-height:100vh;}
+.page.active{display:block;}
+
+/* BG */
+.bg-glow{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 70% 60% at 15% 10%,rgba(255,107,0,0.09) 0%,transparent 55%),radial-gradient(ellipse 50% 40% at 85% 85%,rgba(255,184,0,0.06) 0%,transparent 55%);}
+
+/* ===== LANDING ===== */
+.l-nav{display:flex;align-items:center;justify-content:space-between;padding:22px 60px;position:sticky;top:0;background:rgba(8,5,0,0.9);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);z-index:100;}
+.logo{font-family:'Syne',sans-serif;font-weight:900;font-size:24px;letter-spacing:-1px;}
+.logo em{color:var(--saffron);font-style:normal;}
+.l-nav-links{display:flex;align-items:center;gap:32px;}
+.l-nav-links a{color:var(--muted);font-size:14px;font-weight:500;text-decoration:none;cursor:pointer;transition:color .2s;}
+.l-nav-links a:hover{color:var(--cream);}
+.btn-cta{background:linear-gradient(135deg,var(--saffron),var(--gold));color:#080500;font-family:'Syne',sans-serif;font-weight:700;font-size:14px;padding:10px 22px;border-radius:10px;border:none;cursor:pointer;transition:all .3s;}
+.btn-cta:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(255,107,0,.4);}
+
+/* HERO */
+.hero{position:relative;z-index:1;padding:100px 60px 80px;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(255,107,0,.1);border:1px solid rgba(255,107,0,.25);padding:6px 14px;border-radius:20px;margin-bottom:24px;font-size:12px;font-weight:600;color:var(--saffron2);letter-spacing:.5px;}
+.hero-tag span{width:6px;height:6px;border-radius:50%;background:var(--saffron);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.5;transform:scale(1.4);}}
+.hero h1{font-family:'Syne',sans-serif;font-weight:900;font-size:54px;line-height:1.05;letter-spacing:-2px;margin-bottom:20px;}
+.hero h1 .hl{background:linear-gradient(90deg,var(--saffron),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero p{font-size:17px;color:var(--cream2);line-height:1.7;margin-bottom:36px;}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;}
+.btn-hero{background:linear-gradient(135deg,var(--saffron),var(--gold));color:#080500;font-family:'Syne',sans-serif;font-weight:800;font-size:16px;padding:15px 32px;border-radius:12px;border:none;cursor:pointer;transition:all .3s;}
+.btn-hero:hover{transform:translateY(-3px);box-shadow:0 12px 36px rgba(255,107,0,.45);}
+.btn-ghost{background:transparent;border:1px solid rgba(255,255,255,.15);color:var(--cream2);font-size:15px;padding:14px 24px;border-radius:12px;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif;}
+.btn-ghost:hover{border-color:var(--saffron);color:var(--cream);}
+.hero-note{font-size:13px;color:var(--muted);margin-top:16px;}
+.hero-note em{color:var(--green);font-style:normal;}
+.social-proof{display:flex;align-items:center;gap:16px;margin-top:28px;padding-top:20px;border-top:1px solid var(--border);}
+.avatars{display:flex;}
+.av{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--saffron),var(--gold));border:2px solid var(--deep);margin-left:-8px;display:flex;align-items:center;justify-content:center;font-size:13px;}
+.av:first-child{margin-left:0;}
+.proof-text{font-size:13px;color:var(--muted);}
+.proof-text strong{color:var(--cream2);}
+
+/* MOCKUP */
+.hero-visual{position:relative;}
+.mockup{background:var(--card2);border:1px solid var(--border);border-radius:20px;padding:24px;box-shadow:0 40px 80px rgba(0,0,0,.6);animation:float 5s ease-in-out infinite;position:relative;}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+.mockup-badge{position:absolute;top:-14px;right:-14px;background:linear-gradient(135deg,var(--saffron),var(--gold));color:#080500;font-family:'Syne',sans-serif;font-weight:800;font-size:12px;padding:7px 14px;border-radius:10px;box-shadow:0 6px 18px rgba(255,107,0,.4);}
+.m-dots{display:flex;gap:7px;margin-bottom:18px;}
+.m-dot{width:10px;height:10px;border-radius:50%;}
+.m-field{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:9px;padding:11px 14px;font-size:13px;color:var(--cream2);margin-bottom:10px;}
+.m-pills{display:flex;gap:7px;margin-bottom:16px;}
+.m-pill{padding:5px 12px;border-radius:20px;font-size:11px;font-weight:600;background:rgba(255,107,0,.13);border:1px solid rgba(255,107,0,.28);color:var(--saffron2);}
+.m-result{background:rgba(255,107,0,.06);border:1px solid rgba(255,107,0,.14);border-radius:12px;padding:14px;}
+.m-result-tag{font-size:10px;font-weight:700;letter-spacing:1px;color:var(--saffron);margin-bottom:7px;text-transform:uppercase;}
+.m-result-text{font-size:13px;color:var(--cream2);line-height:1.6;}
+
+/* FEATURES */
+.features{position:relative;z-index:1;padding:80px 60px;max-width:1200px;margin:0 auto;}
+.sec-label{text-align:center;font-size:11px;font-weight:700;letter-spacing:2px;color:var(--saffron);text-transform:uppercase;margin-bottom:12px;}
+.sec-title{font-family:'Syne',sans-serif;font-weight:800;font-size:38px;text-align:center;letter-spacing:-1px;margin-bottom:10px;}
+.sec-sub{text-align:center;color:var(--cream2);font-size:16px;margin-bottom:52px;}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.feat-card{background:var(--card);border:1px solid var(--border2);border-radius:18px;padding:26px;transition:all .3s;}
+.feat-card:hover{border-color:var(--border);transform:translateY(-4px);}
+.feat-icon{font-size:30px;margin-bottom:14px;}
+.feat-title{font-family:'Syne',sans-serif;font-weight:700;font-size:17px;margin-bottom:8px;}
+.feat-desc{font-size:14px;color:var(--cream2);line-height:1.65;}
+.lang-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px;}
+.lang-chip{background:rgba(255,184,0,.1);border:1px solid rgba(255,184,0,.2);color:var(--gold);font-size:11px;font-weight:600;padding:3px 8px;border-radius:6px;}
+
+/* PRICING */
+.pricing{position:relative;z-index:1;padding:80px 60px;max-width:1200px;margin:0 auto;}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:16px;}
+.price-card{background:var(--card);border:1px solid var(--border2);border-radius:20px;padding:30px;position:relative;}
+.price-card.pop{border-color:rgba(255,107,0,.38);background:linear-gradient(180deg,rgba(255,107,0,.07) 0%,var(--card) 60%);}
+.pop-tag{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--saffron),var(--gold));color:#080500;font-size:11px;font-weight:800;letter-spacing:.5px;padding:4px 14px;border-radius:20px;white-space:nowrap;}
+.p-plan{font-size:12px;font-weight:700;letter-spacing:1px;color:var(--muted);text-transform:uppercase;margin-bottom:8px;}
+.p-amount{font-family:'Syne',sans-serif;font-weight:900;font-size:40px;letter-spacing:-2px;margin-bottom:2px;}
+.p-amount sup{font-size:18px;font-weight:600;vertical-align:top;margin-top:8px;display:inline-block;}
+.p-period{font-size:13px;color:var(--muted);margin-bottom:22px;}
+.p-feats{list-style:none;display:flex;flex-direction:column;gap:9px;margin-bottom:26px;}
+.p-feats li{font-size:14px;color:var(--cream2);display:flex;align-items:center;gap:8px;}
+.p-feats li::before{content:'✓';color:var(--green);font-weight:700;font-size:13px;}
+.p-feats li.no{color:var(--muted);}
+.p-feats li.no::before{content:'✗';color:var(--muted);}
+.btn-plan{width:100%;padding:13px;border-radius:12px;font-family:'Syne',sans-serif;font-weight:700;font-size:15px;cursor:pointer;transition:all .3s;border:none;}
+.btn-plan-outline{background:transparent;border:1px solid rgba(255,255,255,.12)!important;color:var(--cream2);}
+.btn-plan-outline:hover{border-color:var(--saffron)!important;color:var(--cream);}
+.btn-plan-fill{background:linear-gradient(135deg,var(--saffron),var(--gold));color:#080500;}
+.btn-plan-fill:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,107,0,.35);}
+
+/* CTA */
+.cta-wrap{position:relative;z-index:1;margin:40px 60px 80px;border-radius:24px;background:linear-gradient(135deg,rgba(255,107,0,.13),rgba(255,184,0,.07));border:1px solid rgba(255,107,0,.22);padding:64px;text-align:center;}
+.cta-wrap h2{font-family:'Syne',sans-serif;font-weight:900;font-size:40px;letter-spacing:-1.5px;margin-bottom:12px;}
+.cta-wrap p{font-size:17px;color:var(--cream2);margin-bottom:30px;}
+
+/* ===== ONBOARDING ===== */
+#onboarding{background:var(--deep);display:flex;align-items:center;justify-content:center;min-height:100vh;padding:40px;position:relative;}
+.ob-wrap{width:100%;max-width:540px;position:relative;z-index:1;}
+.ob-logo{font-family:'Syne',sans-serif;font-weight:900;font-size:22px;letter-spacing:-.5px;text-align:center;margin-bottom:36px;}
+.ob-logo em{color:var(--saffron);font-style:normal;}
+.ob-prog{display:flex;gap:6px;margin-bottom:32px;}
+.ob-bar{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.08);transition:background .4s;}
+.ob-bar.done{background:var(--saffron);}
+.ob-bar.act{background:linear-gradient(90deg,var(--saffron),var(--gold));}
+.ob-card{background:var(--card2);border:1px solid var(--border);border-radius:20px;padding:34px;animation:slideIn .35s ease forwards;}
+@keyframes slideIn{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+.ob-stepnum{font-size:11px;font-weight:700;letter-spacing:1.5px;color:var(--saffron);text-transform:uppercase;margin-bottom:8px;}
+.ob-card h2{font-family:'Syne',sans-serif;font-weight:800;font-size:24px;letter-spacing:-.5px;margin-bottom:6px;}
+.ob-card > p{font-size:14px;color:var(--cream2);margin-bottom:26px;line-height:1.6;}
+.ob-field{margin-bottom:16px;}
+.ob-lbl{font-size:11px;font-weight:700;letter-spacing:.8px;color:var(--muted);text-transform:uppercase;margin-bottom:7px;display:block;}
+.ob-input{width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:13px 16px;color:var(--cream);font-family:'DM Sans',sans-serif;font-size:15px;transition:all .2s;outline:none;}
+.ob-input:focus{border-color:rgba(255,107,0,.4);background:rgba(255,107,0,.04);}
+select.ob-input option{background:#1A1400;}
+.ob-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.ob-cat{padding:14px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.08);cursor:pointer;transition:all .2s;text-align:center;background:transparent;color:var(--cream2);font-family:'DM Sans',sans-serif;font-size:14px;}
+.ob-cat:hover{border-color:rgba(255,107,0,.3);color:var(--cream);}
+.ob-cat.sel{background:rgba(255,107,0,.12);border-color:rgba(255,107,0,.4);color:var(--saffron2);font-weight:600;}
+.ob-cat .ci{font-size:22px;display:block;margin-bottom:5px;}
+.ob-plats{display:flex;flex-wrap:wrap;gap:7px;}
+.ob-plat{padding:8px 16px;border-radius:20px;border:1px solid rgba(255,255,255,.1);cursor:pointer;transition:all .2s;background:transparent;color:var(--cream2);font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;}
+.ob-plat.sel{background:rgba(255,107,0,.12);border-color:rgba(255,107,0,.35);color:var(--saffron2);font-weight:600;}
+.btn-next{width:100%;padding:15px;margin-top:22px;background:linear-gradient(135deg,var(--saffron),var(--gold));border:none;border-radius:12px;color:#080500;font-family:'Syne',sans-serif;font-weight:800;font-size:16px;cursor:pointer;transition:all .3s;}
+.btn-next:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(255,107,0,.4);}
+.btn-back-ob{width:100%;padding:12px;margin-top:9px;background:transparent;border:1px solid rgba(255,255,255,.1);border-radius:12px;color:var(--muted);font-family:'DM Sans',sans-serif;font-size:14px;cursor:pointer;transition:all .2s;}
+.btn-back-ob:hover{border-color:rgba(255,255,255,.2);color:var(--cream2);}
+
+/* ===== APP ===== */
+#app{display:none;min-height:100vh;}
+#app.active{display:grid;grid-template-columns:258px 1fr;}
+.app-sidebar{background:rgba(8,5,0,.92);border-right:1px solid var(--border);padding:22px 14px;display:flex;flex-direction:column;gap:3px;position:sticky;top:0;height:100vh;overflow-y:auto;}
+.app-logo{font-family:'Syne',sans-serif;font-weight:900;font-size:20px;letter-spacing:-.5px;padding:0 12px 22px;border-bottom:1px solid var(--border);margin-bottom:10px;}
+.app-logo em{color:var(--saffron);font-style:normal;}
+.nav-sec{font-size:10px;font-weight:700;letter-spacing:2px;color:var(--muted);text-transform:uppercase;padding:12px 12px 5px;}
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;cursor:pointer;transition:all .2s;font-size:14px;color:#8A7558;font-weight:500;border:1px solid transparent;}
+.nav-item:hover{background:rgba(255,107,0,.07);color:var(--cream2);}
+.nav-item.active{background:rgba(255,107,0,.12);color:var(--saffron2);border-color:rgba(255,107,0,.2);}
+.nav-item .ni{font-size:17px;width:22px;text-align:center;}
+.nav-badge-pill{margin-left:auto;background:var(--saffron);color:white;font-size:9px;font-weight:800;padding:2px 7px;border-radius:8px;}
+.sidebar-bottom{margin-top:auto;padding:14px 12px 0;border-top:1px solid var(--border);}
+.brand-chip{background:var(--card3);border:1px solid var(--border);border-radius:10px;padding:12px;display:flex;align-items:center;gap:10px;cursor:pointer;transition:all .2s;}
+.brand-chip:hover{border-color:rgba(255,107,0,.3);}
+.bc-av{width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,var(--saffron),var(--gold));display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:#080500;font-family:'Syne',sans-serif;flex-shrink:0;}
+.bc-name{font-size:13px;font-weight:600;color:var(--cream2);}
+.bc-plan{font-size:11px;color:var(--muted);}
+
+/* APP MAIN */
+.app-main{padding:34px 42px;overflow-y:auto;background:var(--deep);}
+.app-sec{display:none;}
+.app-sec.active{display:block;}
+.top-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;}
+.top-bar h1{font-family:'Syne',sans-serif;font-weight:800;font-size:26px;letter-spacing:-.5px;}
+.top-bar p{font-size:14px;color:var(--muted);margin-top:3px;}
+
+/* FESTIVAL BANNER */
+.fest-banner{background:linear-gradient(135deg,rgba(255,107,0,.11),rgba(255,184,0,.07));border:1px solid rgba(255,107,0,.2);border-radius:14px;padding:16px 20px;display:flex;align-items:center;gap:14px;margin-bottom:22px;}
+.fb-icon{font-size:26px;}
+.fb-text h4{font-family:'Syne',sans-serif;font-weight:700;font-size:14px;color:var(--gold);}
+.fb-text p{font-size:13px;color:var(--muted);margin-top:2px;}
+.btn-fb{margin-left:auto;padding:8px 16px;background:rgba(255,184,0,.12);border:1px solid rgba(255,184,0,.25);border-radius:8px;color:var(--gold);font-size:12px;font-weight:700;cursor:pointer;transition:all .2s;white-space:nowrap;font-family:'DM Sans',sans-serif;}
+.btn-fb:hover{background:rgba(255,184,0,.22);}
+
+/* GENERATOR */
+.gen-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:26px;margin-bottom:22px;}
+.gen-title{font-family:'Syne',sans-serif;font-weight:700;font-size:16px;margin-bottom:20px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+.form-group{display:flex;flex-direction:column;gap:6px;}
+.fl{font-size:11px;font-weight:700;letter-spacing:.8px;color:var(--muted);text-transform:uppercase;}
+.fi{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:10px;padding:11px 14px;color:var(--cream);font-family:'DM Sans',sans-serif;font-size:14px;transition:all .2s;outline:none;width:100%;}
+.fi:focus{border-color:rgba(255,107,0,.4);background:rgba(255,107,0,.04);}
+select.fi option{background:#110D00;}
+textarea.fi{resize:vertical;min-height:68px;}
+.pill-wrap{display:flex;flex-wrap:wrap;gap:7px;}
+.cpill{padding:7px 14px;border-radius:20px;border:1px solid rgba(255,255,255,.09);font-size:13px;cursor:pointer;transition:all .2s;color:#8A7558;background:transparent;font-family:'DM Sans',sans-serif;}
+.cpill:hover{border-color:var(--saffron);color:var(--saffron2);}
+.cpill.on{background:rgba(255,107,0,.13);border-color:var(--saffron);color:var(--saffron2);font-weight:600;}
+.btn-gen{width:100%;padding:14px;margin-top:18px;background:linear-gradient(135deg,var(--saffron),var(--gold));border:none;border-radius:12px;color:#080500;font-family:'Syne',sans-serif;font-weight:800;font-size:16px;cursor:pointer;transition:all .3s;display:flex;align-items:center;justify-content:center;gap:8px;}
+.btn-gen:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(255,107,0,.38);}
+.btn-gen:disabled{opacity:.55;cursor:not-allowed;transform:none;}
+.loader{width:100%;height:3px;background:rgba(255,107,0,.1);border-radius:2px;overflow:hidden;margin-top:12px;display:none;}
+.loader.on{display:block;}
+.loader-fill{height:100%;background:linear-gradient(90deg,var(--saffron),var(--gold));border-radius:2px;animation:load 1.8s ease-in-out infinite;}
+@keyframes load{0%{width:0;margin-left:0}50%{width:60%;margin-left:20%}100%{width:0;margin-left:100%}}
+
+/* RESULTS */
+.results{display:none;}
+.results.on{display:block;}
+.rhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.rtitle{font-family:'Syne',sans-serif;font-weight:800;font-size:20px;}
+.rcount{font-size:13px;color:var(--muted);}
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.rcard{background:var(--card2);border:1px solid var(--border);border-radius:14px;padding:18px;transition:all .25s;animation:fadeUp .4s ease forwards;opacity:0;position:relative;overflow:hidden;}
+.rcard:nth-child(2){animation-delay:.08s}
+.rcard:nth-child(3){animation-delay:.16s}
+.rcard:nth-child(4){animation-delay:.24s}
+.rcard:nth-child(5){animation-delay:.32s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+.rcard:hover{border-color:rgba(255,107,0,.3);transform:translateY(-3px);}
+.rcard::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--saffron),var(--gold));opacity:0;transition:opacity .2s;}
+.rcard:hover::before{opacity:1;}
+.rc-plat{display:flex;align-items:center;gap:7px;margin-bottom:11px;}
+.rc-dot{width:7px;height:7px;border-radius:50%;background:var(--saffron);}
+.rc-name{font-size:10px;font-weight:800;letter-spacing:1.2px;color:var(--saffron2);text-transform:uppercase;}
+.rc-content{font-size:13.5px;line-height:1.72;color:#C8B090;margin-bottom:11px;white-space:pre-wrap;}
+.rc-tags{font-size:12px;color:var(--saffron2);opacity:.7;margin-bottom:10px;line-height:1.6;}
+.rc-tip{font-size:12px;color:var(--muted);background:rgba(255,107,0,.05);border-left:2px solid rgba(255,107,0,.22);padding:7px 10px;border-radius:0 6px 6px 0;margin-bottom:12px;}
+.rc-actions{display:flex;gap:7px;}
+.btn-rc{flex:1;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,.09);background:transparent;color:#8A7558;font-size:12px;font-weight:600;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif;display:flex;align-items:center;justify-content:center;gap:4px;}
+.btn-rc:hover{background:rgba(255,107,0,.09);border-color:var(--saffron);color:var(--saffron2);}
+.btn-rc.ok{background:rgba(0,214,143,.09);border-color:var(--green);color:var(--green);}
+
+/* HISTORY */
+.hist-empty{text-align:center;padding:80px 20px;}
+.hist-empty .ei{font-size:50px;margin-bottom:14px;opacity:.3;}
+.hist-empty h3{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;color:#4A3A22;margin-bottom:8px;}
+.hist-empty p{font-size:14px;color:var(--muted);}
+.hist-filters{display:flex;gap:7px;margin-bottom:18px;flex-wrap:wrap;}
+.hfp{padding:7px 16px;border-radius:20px;border:1px solid rgba(255,255,255,.09);font-size:13px;cursor:pointer;transition:all .2s;color:var(--muted);background:transparent;font-family:'DM Sans',sans-serif;font-weight:500;}
+.hfp.on{background:rgba(255,107,0,.12);border-color:rgba(255,107,0,.3);color:var(--saffron2);}
+.hist-list{display:flex;flex-direction:column;gap:11px;}
+.hcard{background:var(--card);border:1px solid var(--border2);border-radius:14px;padding:18px;display:flex;gap:14px;align-items:flex-start;transition:all .2s;cursor:pointer;}
+.hcard:hover{border-color:var(--border);transform:translateX(4px);}
+.h-picon{width:42px;height:42px;border-radius:10px;background:rgba(255,107,0,.1);border:1px solid rgba(255,107,0,.18);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.h-body{flex:1;min-width:0;}
+.h-top{display:flex;align-items:center;gap:10px;margin-bottom:5px;}
+.h-pname{font-size:11px;font-weight:700;letter-spacing:.8px;color:var(--saffron2);text-transform:uppercase;}
+.h-date{font-size:11px;color:var(--muted);}
+.h-content{font-size:13px;color:var(--cream2);line-height:1.55;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.h-htags{font-size:11px;color:var(--saffron2);opacity:.6;margin-top:4px;}
+.h-actions{display:flex;gap:6px;flex-shrink:0;}
+.btn-hc{padding:6px 12px;border-radius:7px;border:1px solid rgba(255,255,255,.09);background:transparent;color:var(--muted);font-size:11px;font-weight:600;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif;}
+.btn-hc:hover{border-color:var(--saffron);color:var(--saffron2);}
+.btn-hc.del:hover{border-color:#FF4444;color:#FF4444;}
+
+/* BRAND PROFILE */
+.bp-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.bpcard{background:var(--card);border:1px solid var(--border2);border-radius:18px;padding:26px;}
+.bpcard.full{grid-column:1/-1;}
+.bpcard-title{font-family:'Syne',sans-serif;font-weight:700;font-size:15px;margin-bottom:18px;color:var(--cream2);}
+.bp-avrow{display:flex;align-items:center;gap:18px;margin-bottom:22px;}
+.bp-av{width:64px;height:64px;border-radius:14px;background:linear-gradient(135deg,var(--saffron),var(--gold));display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:900;font-size:26px;color:#080500;flex-shrink:0;}
+.bp-av-info h3{font-family:'Syne',sans-serif;font-weight:800;font-size:20px;margin-bottom:3px;}
+.bp-av-info p{font-size:13px;color:var(--muted);}
+.stats-mini{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.sm{background:var(--card3);border:1px solid var(--border);border-radius:12px;padding:15px;text-align:center;}
+.sm-num{font-family:'Syne',sans-serif;font-weight:800;font-size:26px;color:var(--saffron);}
+.sm-lbl{font-size:12px;color:var(--muted);margin-top:2px;}
+.bp-field{margin-bottom:14px;}
+.bp-lbl{font-size:11px;font-weight:700;letter-spacing:.8px;color:var(--muted);text-transform:uppercase;margin-bottom:6px;display:block;}
+.bp-val{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:11px 14px;font-size:14px;color:var(--cream2);}
+.bp-plats{display:flex;flex-wrap:wrap;gap:7px;margin-top:4px;}
+.bp-ptag{padding:5px 13px;border-radius:20px;font-size:12px;font-weight:600;background:rgba(255,107,0,.1);border:1px solid rgba(255,107,0,.2);color:var(--saffron2);}
+.btn-edit{padding:10px 20px;border-radius:10px;border:1px solid rgba(255,107,0,.3);background:rgba(255,107,0,.08);color:var(--saffron2);font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif;}
+.btn-edit:hover{background:rgba(255,107,0,.15);}
+
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:rgba(255,107,0,.25);border-radius:2px;}
+
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;padding:60px 24px;}
+  .hero-visual{display:none;}
+  .feat-grid,.price-grid{grid-template-columns:1fr;}
+  .l-nav{padding:18px 24px;}
+  .l-nav-links{display:none;}
+  #app.active{grid-template-columns:1fr;}
+  .app-sidebar{display:none;}
+  .app-main{padding:20px;}
+  .rgrid,.form-row,.bp-grid{grid-template-columns:1fr;}
+  .cta-wrap{margin:20px 24px 60px;padding:36px 26px;}
+  .features,.pricing{padding:60px 24px;}
+}
+</style>
+</head>
+<body>
+<div class="bg-glow"></div>
+
+<!-- ===== LANDING ===== -->
+<div id="landing" class="page active">
+  <nav class="l-nav">
+    <div class="logo">Vyapar <em>Content</em></div>
+    <div class="l-nav-links">
+      <a>Features</a><a>Pricing</a><a>Languages</a>
+    </div>
+    <button class="btn-cta" onclick="goOnboard()">Start Free →</button>
+  </nav>
+
+  <section class="hero">
+    <div>
+      <div class="hero-tag"><span></span>🇮🇳 Built for Indian Businesses</div>
+      <h1>Content jo <span class="hl">bikwata hai.</span> Posts jo <span class="hl">connect karte hain.</span></h1>
+      <p>AI-powered social media content for D2C brands, Instagram sellers & local businesses — in Hindi, Hinglish, Tamil, Telugu and 5 more Indian languages. Ready to post in seconds.</p>
+      <div class="hero-btns">
+        <button class="btn-hero" onclick="goOnboard()">✨ Start Free — No Card Needed</button>
+        <button class="btn-ghost" onclick="goApp()">👀 See Demo</button>
+      </div>
+      <p class="hero-note"><em>✓</em> Free forever plan &nbsp;·&nbsp; <em>✓</em> No English required &nbsp;·&nbsp; <em>✓</em> Any business</p>
+      <div class="social-proof">
+        <div class="avatars"><div class="av">R</div><div class="av">M</div><div class="av">S</div><div class="av">P</div></div>
+        <div class="proof-text">Join <strong>2,400+ Indian sellers</strong> saving hours every week</div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div style="position:relative">
+        <div class="mockup-badge">⚡ Generated in 4 sec</div>
+        <div class="mockup">
+          <div class="m-dots"><div class="m-dot" style="background:var(--saffron)"></div><div class="m-dot" style="background:var(--gold)"></div><div class="m-dot" style="background:var(--green)"></div></div>
+          <div class="m-field">🏪 Brand: Meena Sarees, Varanasi</div>
+          <div class="m-field">🧵 Product: Banarasi Silk Saree</div>
+          <div class="m-pills"><div class="m-pill">📸 Instagram</div><div class="m-pill">💬 WhatsApp</div><div class="m-pill">हिंदी</div></div>
+          <div class="m-result">
+            <div class="m-result-tag">📸 Instagram Caption</div>
+            <div class="m-result-text">✨ Har thread mein ek kahani hai...<br><br>Hamaari Banarasi Silk Sarees sirf kapda nahi — ek virasat hai 🪡<br><br>Holi special — 20% off! DM karo 🧡<br><br>#BanarasiSaree #MeenaSarees</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="sec-label">Why Vyapar Content</div>
+    <h2 class="sec-title">Apni bhasha mein, apna content 🎯</h2>
+    <p class="sec-sub">Everything an Indian seller needs to market online — no agency, no English degree needed.</p>
+    <div class="feat-grid">
+      <div class="feat-card"><div class="feat-icon">🗣️</div><div class="feat-title">8 Indian Languages</div><div class="feat-desc">Write in Hindi, Hinglish, Tamil, Telugu, Kannada, Bengali, Marathi or Gujarati. Your content in your customer's language.</div><div class="lang-chips"><span class="lang-chip">हिंदी</span><span class="lang-chip">தமிழ்</span><span class="lang-chip">తెలుగు</span><span class="lang-chip">বাংলা</span></div></div>
+      <div class="feat-card"><div class="feat-icon">🎊</div><div class="feat-title">Festival Auto-Calendar</div><div class="feat-desc">Diwali, Holi, Eid, Onam, Pongal — get content suggestions 7 days before every major Indian festival. Never miss a sales moment.</div></div>
+      <div class="feat-card"><div class="feat-icon">💬</div><div class="feat-title">WhatsApp Broadcast Ready</div><div class="feat-desc">India's #1 sales channel. Generate WhatsApp messages that feel personal, drive action, and don't get ignored.</div></div>
+      <div class="feat-card"><div class="feat-icon">🛒</div><div class="feat-title">Meesho & Flipkart Listings</div><div class="feat-desc">Auto-write product titles and descriptions optimized for Indian e-commerce platforms — boost your search ranking.</div></div>
+      <div class="feat-card"><div class="feat-icon">📚</div><div class="feat-title">Content History & Library</div><div class="feat-desc">Every post you generate is saved. Browse, copy, reuse and build your own content library over time.</div></div>
+      <div class="feat-card"><div class="feat-icon">🤖</div><div class="feat-title">Truly Understands India</div><div class="feat-desc">Not a Western AI with an Indian skin. Understands Indian culture, buying psychology, regional festivals, and what makes Indian customers click.</div></div>
+    </div>
+  </section>
+
+  <section class="pricing">
+    <div class="sec-label">Simple Pricing</div>
+    <h2 class="sec-title">Shuru karo free mein 🆓</h2>
+    <p class="sec-sub">No hidden charges. Upgrade only when you need more.</p>
+    <div class="price-grid">
+      <div class="price-card"><div class="p-plan">Free</div><div class="p-amount"><sup>₹</sup>0</div><div class="p-period">Forever free</div><ul class="p-feats"><li>10 AI posts/month</li><li>3 platforms</li><li>Hindi + English</li><li>Basic history</li><li class="no">Festival calendar</li><li class="no">WhatsApp generator</li></ul><button class="btn-plan btn-plan-outline" onclick="goOnboard()">Start Free</button></div>
+      <div class="price-card pop"><div class="pop-tag">⭐ Most Popular</div><div class="p-plan">Growth</div><div class="p-amount"><sup>₹</sup>299</div><div class="p-period">per month</div><ul class="p-feats"><li>100 AI posts/month</li><li>All 5 platforms</li><li>All 8 Indian languages</li><li>Full content history</li><li>Festival calendar</li><li>WhatsApp generator</li></ul><button class="btn-plan btn-plan-fill" onclick="goOnboard()">Start 7-Day Free Trial</button></div>
+      <div class="price-card"><div class="p-plan">Agency</div><div class="p-amount"><sup>₹</sup>999</div><div class="p-period">per month</div><ul class="p-feats"><li>Unlimited posts</li><li>Manage 15 brands</li><li>All languages & platforms</li><li>White-label reports</li><li>Priority support</li><li>Bulk export</li></ul><button class="btn-plan btn-plan-outline" onclick="goOnboard()">Start Free Trial</button></div>
+    </div>
+  </section>
+
+  <div class="cta-wrap">
+    <h2>Apna pehla post banao — abhi, free mein ✨</h2>
+    <p>2,400+ Indian sellers already creating better content in minutes.</p>
+    <button class="btn-hero" onclick="goOnboard()">🚀 Create My Free Account</button>
+  </div>
+</div>
+
+<!-- ===== ONBOARDING ===== -->
+<div id="onboarding" class="page">
+  <div class="ob-wrap">
+    <div class="ob-logo">Vyapar <em>Content</em></div>
+    <div class="ob-prog">
+      <div class="ob-bar act" id="ob-p0"></div>
+      <div class="ob-bar" id="ob-p1"></div>
+      <div class="ob-bar" id="ob-p2"></div>
+    </div>
+
+    <!-- Step 0 -->
+    <div id="ob0" class="ob-card">
+      <div class="ob-stepnum">Step 1 of 3 · Brand Basics</div>
+      <h2>Aapki dukaan ka naam kya hai? 🏪</h2>
+      <p>Tell us about your business so we can generate content that feels truly yours.</p>
+      <div class="ob-field"><label class="ob-lbl">Brand / Shop Name *</label><input class="ob-input" id="ob-brand" placeholder="e.g. Meena Sarees, Ravi Electronics"/></div>
+      <div class="ob-field"><label class="ob-lbl">What do you sell? *</label><input class="ob-input" id="ob-product" placeholder="e.g. Banarasi Silk Sarees, Mobile phones"/></div>
+      <div class="ob-field"><label class="ob-lbl">City</label><input class="ob-input" id="ob-city" placeholder="e.g. Mumbai, Bangalore, Surat"/></div>
+      <button class="btn-next" onclick="obNext(0)">Continue →</button>
+    </div>
+
+    <!-- Step 1 -->
+    <div id="ob1" class="ob-card" style="display:none">
+      <div class="ob-stepnum">Step 2 of 3 · Business Type</div>
+      <h2>Aap kya bechte hain? 🛍️</h2>
+      <p>Select your category so we tailor content style to your industry.</p>
+      <div class="ob-grid" id="ob-cats">
+        <button class="ob-cat" onclick="pickCat(this)"><span class="ci">👗</span>Fashion & Clothing</button>
+        <button class="ob-cat" onclick="pickCat(this)"><span class="ci">🍱</span>Food & Beverages</button>
+        <button class="ob-cat" onclick="pickCat(this)"><span class="ci">💄</span>Beauty & Skincare</button>
+        <button class="ob-cat" onclick="pickCat(this)"><span class="ci">📱</span>Electronics</button>
+        <button class="ob-cat" onclick="pickCat(this)"><span class="ci">🏡</span>Home & Decor</button>
+        <button class="ob-cat" onclick="pickCat(this)"><span class="ci">💪</span>Health & Fitness</button>
+        <button class="ob-cat" onclick="pickCat(this)"><span class="ci">💍</span>Jewellery</button>
+        <button class="ob-cat" onclick="pickCat(this)"><span class="ci">🛠️</span>Services & Repair</button>
+      </div>
+      <button class="btn-next" onclick="obNext(1)" style="margin-top:18px">Continue →</button>
+      <button class="btn-back-ob" onclick="obBack(0)">← Back</button>
+    </div>
+
+    <!-- Step 2 -->
+    <div id="ob2" class="ob-card" style="display:none">
+      <div class="ob-stepnum">Step 3 of 3 · Platforms & Language</div>
+      <h2>Aap kahan post karte hain? 📱</h2>
+      <p>Select your platforms and preferred language.</p>
+      <div class="ob-field"><label class="ob-lbl">Preferred Language</label>
+        <select class="ob-input" id="ob-lang">
+          <option value="Hinglish">Hinglish (Hindi + English) — Recommended</option>
+          <option value="Hindi">हिंदी (Pure Hindi)</option>
+          <option value="English">English</option>
+          <option value="Tamil">தமிழ் (Tamil)</option>
+          <option value="Telugu">తెలుగు (Telugu)</option>
+          <option value="Kannada">ಕನ್ನಡ (Kannada)</option>
+          <option value="Bengali">বাংলা (Bengali)</option>
+          <option value="Marathi">मराठी (Marathi)</option>
+        </select>
+      </div>
+      <div class="ob-field"><label class="ob-lbl">Your Platforms</label>
+        <div class="ob-plats" id="ob-plats">
+          <button class="ob-plat sel" onclick="this.classList.toggle('sel')">📸 Instagram</button>
+          <button class="ob-plat sel" onclick="this.classList.toggle('sel')">💬 WhatsApp</button>
+          <button class="ob-plat" onclick="this.classList.toggle('sel')">🐦 Twitter/X</button>
+          <button class="ob-plat" onclick="this.classList.toggle('sel')">👥 Facebook</button>
+          <button class="ob-plat" onclick="this.classList.toggle('sel')">🛒 Meesho</button>
+        </div>
+      </div>
+      <button class="btn-next" onclick="obFinish()">🚀 Create My Account & Start</button>
+      <button class="btn-back-ob" onclick="obBack(1)">← Back</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== APP ===== -->
+<div id="app">
+  <aside class="app-sidebar">
+    <div class="app-logo">Vyapar <em>Content</em></div>
+    <div class="nav-sec">Create</div>
+    <div class="nav-item active" onclick="goSec('generator',this)"><span class="ni">✨</span> AI Generator</div>
+    <div class="nav-item" onclick="goSec('history',this)"><span class="ni">📚</span> Content History <span class="nav-badge-pill" id="hist-badge">0</span></div>
+    <div class="nav-item" onclick="goSec('generator',this)"><span class="ni">🎊</span> Festival Posts</div>
+    <div class="nav-item" onclick="goSec('generator',this)"><span class="ni">💬</span> WhatsApp Blasts</div>
+    <div class="nav-sec">Account</div>
+    <div class="nav-item" onclick="goSec('brand',this)"><span class="ni">🏪</span> Brand Profile</div>
+    <div class="nav-item" onclick="goLanding()"><span class="ni">←</span> Back to Home</div>
+    <div class="sidebar-bottom">
+      <div class="brand-chip" onclick="goSec('brand',null)">
+        <div class="bc-av" id="sb-av">V</div>
+        <div><div class="bc-name" id="sb-name">Your Brand</div><div class="bc-plan">Free Plan</div></div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="app-main">
+    <!-- GENERATOR -->
+    <div class="app-sec active" id="sec-generator">
+      <div class="top-bar"><div><h1>AI Generator ✨</h1><p>Create platform-ready posts in seconds</p></div></div>
+      <div class="fest-banner">
+        <div class="fb-icon">🎊</div>
+        <div class="fb-text"><h4>Holi is in 12 days!</h4><p>Generate festive content for your brand</p></div>
+        <button class="btn-fb" onclick="fillFest()">🪄 Auto-Fill</button>
+      </div>
+      <div class="gen-card">
+        <div class="gen-title">✨ Content Generator</div>
+        <div class="form-row">
+          <div class="form-group"><label class="fl">Brand Name</label><input class="fi" id="g-brand" placeholder="e.g. Meena Sarees"/></div>
+          <div class="form-group"><label class="fl">Product / Service</label><input class="fi" id="g-product" placeholder="e.g. Banarasi Silk Saree"/></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label class="fl">Language</label>
+            <select class="fi" id="g-lang">
+              <option value="Hinglish">Hinglish (Recommended)</option>
+              <option value="Hindi">हिंदी Hindi</option>
+              <option value="English">English</option>
+              <option value="Tamil">தமிழ் Tamil</option>
+              <option value="Telugu">తెలుగు Telugu</option>
+              <option value="Kannada">ಕನ್ನಡ Kannada</option>
+              <option value="Bengali">বাংলা Bengali</option>
+              <option value="Marathi">मराठी Marathi</option>
+            </select>
+          </div>
+          <div class="form-group"><label class="fl">Tone</label>
+            <select class="fi" id="g-tone">
+              <option value="fun and energetic">Fun & Energetic 🎉</option>
+              <option value="professional and trustworthy">Professional & Trustworthy 💼</option>
+              <option value="warm and personal">Warm & Personal 🤝</option>
+              <option value="urgent and salesy">Urgent & Salesy 🔥</option>
+              <option value="festive and celebratory">Festive & Celebratory 🎊</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:14px"><label class="fl">Special Offer / Occasion (Optional)</label><textarea class="fi" id="g-special" placeholder="e.g. Holi sale — 30% off, New collection launched..."></textarea></div>
+        <div class="form-group"><label class="fl">Platforms</label>
+          <div class="pill-wrap" id="g-plats">
+            <button class="cpill on" onclick="this.classList.toggle('on')">📸 Instagram</button>
+            <button class="cpill on" onclick="this.classList.toggle('on')">💬 WhatsApp</button>
+            <button class="cpill" onclick="this.classList.toggle('on')">🐦 Twitter/X</button>
+            <button class="cpill" onclick="this.classList.toggle('on')">👥 Facebook</button>
+            <button class="cpill" onclick="this.classList.toggle('on')">🛒 Meesho</button>
+          </div>
+        </div>
+        <button class="btn-gen" id="gen-btn" onclick="generate()">✨ Generate Content Now</button>
+        <div class="loader" id="gen-loader"><div class="loader-fill"></div></div>
+      </div>
+      <div class="results" id="results-wrap">
+        <div class="rhead"><div class="rtitle">Your Content is Ready 🎉</div><div class="rcount" id="rcount"></div></div>
+        <div class="rgrid" id="rgrid"></div>
+      </div>
+    </div>
+
+    <!-- HISTORY -->
+    <div class="app-sec" id="sec-history">
+      <div class="top-bar"><div><h1>Content History 📚</h1><p>All your saved posts in one place</p></div></div>
+      <div class="hist-filters">
+        <button class="hfp on" onclick="filtHist('all',this)">All</button>
+        <button class="hfp" onclick="filtHist('Instagram',this)">📸 Instagram</button>
+        <button class="hfp" onclick="filtHist('WhatsApp',this)">💬 WhatsApp</button>
+        <button class="hfp" onclick="filtHist('Twitter',this)">🐦 Twitter/X</button>
+        <button class="hfp" onclick="filtHist('Facebook',this)">👥 Facebook</button>
+        <button class="hfp" onclick="filtHist('Meesho',this)">🛒 Meesho</button>
+      </div>
+      <div class="hist-list" id="hist-list"></div>
+    </div>
+
+    <!-- BRAND PROFILE -->
+    <div class="app-sec" id="sec-brand">
+      <div class="top-bar"><div><h1>Brand Profile 🏪</h1><p>Your business identity used in every post</p></div><button class="btn-edit" onclick="goOnboard()">✏️ Edit Profile</button></div>
+      <div class="bp-grid">
+        <div class="bpcard full">
+          <div class="bp-avrow">
+            <div class="bp-av" id="bp-av">V</div>
+            <div class="bp-av-info"><h3 id="bp-name">Your Brand</h3><p id="bp-tagline">Complete your profile to get started</p></div>
+          </div>
+          <div class="stats-mini">
+            <div class="sm"><div class="sm-num" id="bp-total">0</div><div class="sm-lbl">Posts Generated</div></div>
+            <div class="sm"><div class="sm-num" id="bp-saved">0</div><div class="sm-lbl">Saved Posts</div></div>
+            <div class="sm"><div class="sm-num">Free</div><div class="sm-lbl">Current Plan</div></div>
+          </div>
+        </div>
+        <div class="bpcard">
+          <div class="bpcard-title">🏷️ Brand Details</div>
+          <div class="bp-field"><label class="bp-lbl">Brand Name</label><div class="bp-val" id="bp-bname">—</div></div>
+          <div class="bp-field"><label class="bp-lbl">Product / Service</label><div class="bp-val" id="bp-prod">—</div></div>
+          <div class="bp-field"><label class="bp-lbl">City</label><div class="bp-val" id="bp-city">—</div></div>
+        </div>
+        <div class="bpcard">
+          <div class="bpcard-title">📱 Platforms & Language</div>
+          <div class="bp-field"><label class="bp-lbl">Connected Platforms</label><div class="bp-plats" id="bp-plats"></div></div>
+          <div class="bp-field"><label class="bp-lbl">Preferred Language</label><div class="bp-val" id="bp-lang">—</div></div>
+          <div class="bp-field"><label class="bp-lbl">Business Category</label><div class="bp-val" id="bp-cat">—</div></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+// ===== STATE =====
+let brand = {};
+let history = [];
+let totalGen = 0;
+let histFilter = 'all';
+
+// ===== NAVIGATION =====
+function goLanding() {
+  document.getElementById('landing').classList.add('active');
+  document.getElementById('landing').style.display = 'block';
+  document.getElementById('onboarding').classList.remove('active');
+  document.getElementById('onboarding').style.display = 'none';
+  document.getElementById('app').classList.remove('active');
+  document.getElementById('app').style.display = 'none';
+}
+function goOnboard() {
+  document.getElementById('landing').classList.remove('active');
+  document.getElementById('landing').style.display = 'none';
+  document.getElementById('app').classList.remove('active');
+  document.getElementById('app').style.display = 'none';
+  const ob = document.getElementById('onboarding');
+  ob.style.display = 'flex';
+  ob.classList.add('active');
+  showObStep(0);
+}
+function goApp() {
+  document.getElementById('landing').classList.remove('active');
+  document.getElementById('landing').style.display = 'none';
+  document.getElementById('onboarding').classList.remove('active');
+  document.getElementById('onboarding').style.display = 'none';
+  const app = document.getElementById('app');
+  app.style.display = 'grid';
+  app.classList.add('active');
+  updateSidebarBrand();
+  renderHistory();
+}
+function goSec(id, el) {
+  document.querySelectorAll('.app-sec').forEach(s => s.classList.remove('active'));
+  document.getElementById('sec-' + id).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  if (el) el.classList.add('active');
+  if (id === 'brand') updateBrandPage();
+  if (id === 'history') renderHistory();
+}
+
+// ===== ONBOARDING =====
+let obD = {};
+function showObStep(n) {
+  [0,1,2].forEach(i => {
+    document.getElementById('ob' + i).style.display = i === n ? 'block' : 'none';
+    const bar = document.getElementById('ob-p' + i);
+    bar.className = 'ob-bar' + (i < n ? ' done' : i === n ? ' act' : '');
+  });
+}
+function obNext(s) {
+  if (s === 0) {
+    const b = document.getElementById('ob-brand').value.trim();
+    const p = document.getElementById('ob-product').value.trim();
+    if (!b || !p) { alert('Please fill Brand Name and Product!'); return; }
+    obD.brand = b; obD.product = p;
+    obD.city = document.getElementById('ob-city').value.trim();
+  }
+  if (s === 1) {
+    const sel = document.querySelector('.ob-cat.sel');
+    if (!sel) { alert('Please select a category!'); return; }
+    obD.category = sel.textContent.trim();
+  }
+  showObStep(s + 1);
+}
+function obBack(to) { showObStep(to); }
+function pickCat(el) { document.querySelectorAll('.ob-cat').forEach(c => c.classList.remove('sel')); el.classList.add('sel'); }
+function obFinish() {
+  obD.lang = document.getElementById('ob-lang').value;
+  obD.platforms = Array.from(document.querySelectorAll('.ob-plat.sel')).map(p => p.textContent.trim());
+  if (!obD.platforms.length) { alert('Please select at least one platform!'); return; }
+  brand = { ...obD };
+  document.getElementById('g-brand').value = brand.brand || '';
+  document.getElementById('g-product').value = brand.product || '';
+  document.getElementById('g-lang').value = brand.lang || 'Hinglish';
+  goApp();
+}
+
+// ===== SIDEBAR BRAND =====
+function updateSidebarBrand() {
+  const name = brand.brand || 'Your Brand';
+  document.getElementById('sb-av').textContent = name.charAt(0).toUpperCase();
+  document.getElementById('sb-name').textContent = name;
+}
+
+// ===== GENERATOR =====
+function fillFest() {
+  document.getElementById('g-special').value = 'Holi special sale — 20% off on all products! Festival of colors celebration.';
+  document.getElementById('g-tone').value = 'festive and celebratory';
+}
+
+async function generate() {
+  const b = document.getElementById('g-brand').value.trim();
+  const p = document.getElementById('g-product').value.trim();
+  const lang = document.getElementById('g-lang').value;
+  const tone = document.getElementById('g-tone').value;
+  const special = document.getElementById('g-special').value.trim();
+  const plats = Array.from(document.querySelectorAll('#g-plats .cpill.on')).map(x => x.textContent.trim());
+  if (!b || !p) { alert('Please enter Brand Name and Product!'); return; }
+  if (!plats.length) { alert('Please select at least one platform!'); return; }
+
+  const btn = document.getElementById('gen-btn');
+  const loader = document.getElementById('gen-loader');
+  btn.disabled = true; btn.textContent = '⏳ Generating...';
+  loader.classList.add('on');
+  document.getElementById('results-wrap').classList.remove('on');
+
+  const prompt = `You are an expert Indian social media content creator for D2C brands.
+Create social media posts for:
+- Brand: ${b}
+- Product/Service: ${p}
+- Language: ${lang}
+- Tone: ${tone}
+- Special: ${special || 'Regular promotion'}
+- Platforms: ${plats.join(', ')}
+For EACH platform create ONE post. Return ONLY a valid JSON array, nothing else:
+[{"platform":"Name","content":"Post with emojis and line breaks","hashtags":"#tag1 #tag2 (5-8 Indian hashtags)","tip":"One quick tip"}]
+Rules: Write in ${lang} naturally. Use Indian culture, festivals, emotions. WhatsApp=conversational CTA. Instagram=punchy opener. Meesho=price/quality focus. Make it human.`;
+
+  try {
+    const res = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 1000,
+        messages: [{ role: "user", content: prompt }]
+      })
+    });
+    const data = await res.json();
+    const text = data.content.map(i => i.text || '').join('');
+    const posts = JSON.parse(text.replace(/```json|```/g, '').trim());
+    totalGen += posts.length;
+    renderResults(posts);
+  } catch(e) {
+    alert('Something went wrong. Please try again!');
+    console.error(e);
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = '✨ Generate Content Now';
+    loader.classList.remove('on');
+  }
+}
+
+function platEmoji(p) {
+  p = p.toLowerCase();
+  if (p.includes('instagram')) return '📸';
+  if (p.includes('whatsapp')) return '💬';
+  if (p.includes('twitter') || p.includes('/x')) return '🐦';
+  if (p.includes('facebook')) return '👥';
+  if (p.includes('meesho')) return '🛒';
+  return '📱';
+}
+
+function renderResults(posts) {
+  const grid = document.getElementById('rgrid');
+  const wrap = document.getElementById('results-wrap');
+  document.getElementById('rcount').textContent = posts.length + ' posts generated';
+  grid.innerHTML = '';
+  posts.forEach(post => {
+    const card = document.createElement('div');
+    card.className = 'rcard';
+    const full = post.content + (post.hashtags ? '\n\n' + post.hashtags : '');
+    const postJSON = JSON.stringify(post).replace(/"/g, '&quot;');
+    card.innerHTML = `
+      <div class="rc-plat"><div class="rc-dot"></div><div class="rc-name">${platEmoji(post.platform)} ${post.platform}</div></div>
+      <div class="rc-content">${post.content}</div>
+      ${post.hashtags ? `<div class="rc-tags">${post.hashtags}</div>` : ''}
+      ${post.tip ? `<div class="rc-tip">💡 ${post.tip}</div>` : ''}
+      <div class="rc-actions">
+        <button class="btn-rc" onclick="copyTxt(this,\`${full.replace(/`/g,'\\`').replace(/\$/g,'\\$')}\`)">📋 Copy</button>
+        <button class="btn-rc" onclick="savePost(this,'${postJSON}')">💾 Save</button>
+      </div>`;
+    grid.appendChild(card);
+  });
+  wrap.classList.add('on');
+  wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function copyTxt(btn, txt) {
+  navigator.clipboard.writeText(txt).then(() => {
+    btn.textContent = '✅ Copied!'; btn.classList.add('ok');
+    setTimeout(() => { btn.textContent = '📋 Copy'; btn.classList.remove('ok'); }, 2000);
+  });
+}
+
+function savePost(btn, jsonStr) {
+  const post = JSON.parse(jsonStr.replace(/&quot;/g, '"'));
+  history.unshift({
+    id: Date.now(),
+    platform: post.platform,
+    content: post.content,
+    hashtags: post.hashtags || '',
+    date: new Date().toLocaleDateString('en-IN', { day:'numeric', month:'short', year:'numeric' })
+  });
+  document.getElementById('hist-badge').textContent = history.length;
+  btn.textContent = '✅ Saved!'; btn.classList.add('ok');
+  setTimeout(() => { btn.textContent = '💾 Save'; btn.classList.remove('ok'); }, 2000);
+}
+
+// ===== HISTORY =====
+function filtHist(f, btn) {
+  histFilter = f;
+  document.querySelectorAll('.hfp').forEach(p => p.classList.remove('on'));
+  btn.classList.add('on');
+  renderHistory();
+}
+
+function renderHistory() {
+  const list = document.getElementById('hist-list');
+  const filtered = histFilter === 'all' ? history : history.filter(h => h.platform.toLowerCase().includes(histFilter.toLowerCase()));
+  if (!filtered.length) {
+    list.innerHTML = `<div class="hist-empty"><div class="ei">📭</div><h3>${!history.length ? 'No saved posts yet' : 'No posts for this filter'}</h3><p>${!history.length ? 'Generate content and tap Save — it appears here.' : 'Try a different filter above.'}</p></div>`;
+    return;
+  }
+  list.innerHTML = filtered.map(h => `
+    <div class="hcard">
+      <div class="h-picon">${platEmoji(h.platform)}</div>
+      <div class="h-body">
+        <div class="h-top"><span class="h-pname">${h.platform}</span><span class="h-date">${h.date}</span></div>
+        <div class="h-content">${h.content}</div>
+        ${h.hashtags ? `<div class="h-htags">${h.hashtags.substring(0,60)}${h.hashtags.length>60?'...':''}</div>` : ''}
+      </div>
+      <div class="h-actions">
+        <button class="btn-hc" onclick="copyHist(this,${h.id})">📋</button>
+        <button class="btn-hc del" onclick="delPost(${h.id})">🗑️</button>
+      </div>
+    </div>`).join('');
+}
+
+function copyHist(btn, id) {
+  const post = history.find(h => h.id === id);
+  if (!post) return;
+  navigator.clipboard.writeText(post.content + (post.hashtags ? '\n\n' + post.hashtags : '')).then(() => {
+    btn.textContent = '✅'; setTimeout(() => btn.textContent = '📋', 2000);
+  });
+}
+function delPost(id) {
+  history = history.filter(h => h.id !== id);
+  document.getElementById('hist-badge').textContent = history.length || '0';
+  renderHistory();
+}
+
+// ===== BRAND PAGE =====
+function updateBrandPage() {
+  const b = brand;
+  const name = b.brand || 'Your Brand';
+  document.getElementById('bp-av').textContent = name.charAt(0).toUpperCase();
+  document.getElementById('bp-name').textContent = name;
+  document.getElementById('bp-tagline').textContent = b.product ? `${b.product}${b.city ? ' · ' + b.city : ''}` : 'Complete your profile to get started';
+  document.getElementById('bp-bname').textContent = b.brand || '—';
+  document.getElementById('bp-prod').textContent = b.product || '—';
+  document.getElementById('bp-city').textContent = b.city || '—';
+  document.getElementById('bp-lang').textContent = b.lang || '—';
+  document.getElementById('bp-cat').textContent = b.category || '—';
+  document.getElementById('bp-total').textContent = totalGen;
+  document.getElementById('bp-saved').textContent = history.length;
+  const plist = document.getElementById('bp-plats');
+  plist.innerHTML = (b.platforms || []).map(p => `<span class="bp-ptag">${p}</span>`).join('') || '<span style="color:var(--muted);font-size:13px;">No platforms set</span>';
+}
+
+// Init
+document.getElementById('landing').style.display = 'block';
+document.getElementById('onboarding').style.display = 'none';
+document.getElementById('app').style.display = 'none';
+</script>
+</body>
+</html>
